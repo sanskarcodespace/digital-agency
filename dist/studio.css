@@ -576,3 +576,234 @@ body[class] .industryhero .eyebrow, .about-banner .eyebrow { font-size: var(--la
   .page-about { --banner-size: 2.2rem; }
   .page-social-media { --banner-size: 2rem; }
 }
+
+@font-face {
+  font-family: Poppins;
+  src: url("/fonts/poppins-300-latin.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+.service-catalogue {
+  --card-ink: #0c0c0c;
+  --card-gold: #f5c400;
+  --card-blue: #11559b;
+  padding-block: 3.125rem;
+  color: var(--card-ink);
+  background: #f9f9f9;
+}
+.catalogue-bound { width: min(90%, 81rem); margin-inline: auto; }
+.service-catalogue h2 {
+  margin: 0 0 clamp(2.25rem, 4vw, 3.5rem);
+  font-size: clamp(1.875rem, 3.3vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  text-align: center;
+}
+.catalogue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.service-slot { min-width: 0; }
+.catalogue-card {
+  --fill: white;
+  --number-fill: var(--card-ink);
+  --number-text: var(--card-gold);
+  --symbol-fill: transparent;
+  --symbol-text: var(--card-ink);
+  --chip-fill: transparent;
+  --chip-text: var(--card-ink);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 23.75rem;
+  padding: 1.9rem 1.6rem 1.6rem;
+  border: 1.5px solid var(--card-ink);
+  background-color: var(--fill);
+  box-shadow: var(--card-shadow, 0 0 transparent);
+  transform: translateY(var(--lift, 0));
+  transition: transform .3s ease, background-color .3s ease, box-shadow .3s ease;
+}
+.service-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.4rem;
+}
+.service-number {
+  display: inline-block;
+  padding: .3rem .6rem;
+  background: var(--number-fill);
+  color: var(--number-text);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+.service-symbol {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid currentColor;
+  border-color: var(--card-ink);
+  background: var(--symbol-fill);
+  color: var(--symbol-text);
+}
+.service-symbol .glyph { width: 24px; height: 24px; stroke-width: 1.7; }
+.catalogue-card h3 {
+  margin: 0 0 .7rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.12;
+}
+.catalogue-card h3 a { color: inherit; text-decoration: none; }
+.catalogue-card h3 a:hover { text-decoration: underline; text-underline-offset: .18em; }
+.catalogue-card p {
+  flex: 1;
+  margin: 0 0 1.3rem;
+  color: #3a3a3a;
+  font-size: .95rem;
+  line-height: 1.58;
+}
+.service-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--card-ink);
+}
+.service-chips a {
+  display: inline-block;
+  padding: .28rem .55rem;
+  border: 1px solid var(--card-ink);
+  background-color: var(--chip-fill);
+  color: var(--chip-text);
+  font-size: .875rem;
+  line-height: 1.55;
+  font-weight: 300;
+  letter-spacing: .02em;
+  text-decoration: none;
+}
+.service-chips a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .18em; }
+.service-slot {
+  --ribbon-fill: var(--card-gold);
+  --ribbon-text: var(--card-ink);
+  --ribbon-turn: -2deg;
+  --active-ribbon: var(--card-ink);
+  --active-letter: var(--card-gold);
+}
+.service-slot:nth-child(2) {
+  --ribbon-fill: var(--card-ink);
+  --ribbon-text: var(--card-gold);
+  --ribbon-turn: 1.5deg;
+  --active-ribbon: white;
+  --active-letter: var(--card-ink);
+}
+.service-slot:nth-child(3) {
+  --ribbon-fill: var(--card-blue);
+  --ribbon-text: white;
+  --ribbon-turn: -1.5deg;
+  --active-ribbon: white;
+  --active-letter: var(--card-blue);
+}
+.service-ribbon {
+  position: absolute;
+  right: 1.4rem;
+  top: -15px;
+  display: inline-flex;
+  gap: .35rem;
+  align-items: center;
+  padding: .42rem .7rem;
+  border: 1.5px solid var(--card-ink);
+  box-shadow: var(--ribbon-shadow, 3px 3px var(--card-ink));
+  background: var(--badge-fill, var(--ribbon-fill));
+  color: var(--badge-text, var(--ribbon-text));
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  transform: var(--badge-pose, rotate(var(--ribbon-turn)));
+  transition: transform .3s ease, box-shadow .3s ease, background-color .3s ease, color .3s ease;
+}
+.service-ribbon .glyph { width: 13px; height: 13px; flex: none; }
+.service-chips a, .service-number, .service-symbol { transition: background-color .3s ease, color .3s ease; }
+.catalogue-card:focus-within {
+  --fill: var(--card-gold);
+  --number-fill: white;
+  --number-text: var(--card-ink);
+  --symbol-fill: var(--card-ink);
+  --symbol-text: var(--card-gold);
+  --chip-fill: var(--card-ink);
+  --chip-text: var(--card-gold);
+  --badge-fill: var(--active-ribbon);
+  --badge-text: var(--active-letter);
+  --badge-pose: scale(1.05);
+  --ribbon-shadow: 4px 4px var(--card-ink);
+  --lift: -6px;
+  --card-shadow: 10px 10px var(--card-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .catalogue-card:hover {
+    --fill: var(--card-gold);
+    --number-fill: white;
+    --number-text: var(--card-ink);
+    --symbol-fill: var(--card-ink);
+    --symbol-text: var(--card-gold);
+    --chip-fill: var(--card-ink);
+    --chip-text: var(--card-gold);
+    --badge-fill: var(--active-ribbon);
+    --badge-text: var(--active-letter);
+    --badge-pose: scale(1.05);
+    --ribbon-shadow: 4px 4px var(--card-ink);
+    --lift: -6px;
+    --card-shadow: 10px 10px var(--card-ink);
+  }
+}
+.catalogue-contact { display: none; }
+@media (min-width: 1200px) {
+  .service-catalogue.in-view .catalogue-contact {
+    display: flex;
+    position: fixed;
+    z-index: 4;
+    right: 0;
+    top: 47%;
+    writing-mode: vertical-rl;
+    text-orientation: sideways;
+    transform: rotate(180deg);
+    align-items: center;
+    gap: .4rem;
+    padding: 1rem .55rem;
+    background: #096dae;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 2px 8px #0002;
+  }
+  .catalogue-contact .glyph { width: 1rem; height: 1rem; transform: rotate(90deg); }
+}
+@media (max-width: 991px) {
+  .catalogue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
+  .catalogue-card { min-height: 21rem; }
+}
+@media (max-width: 767px) {
+  .catalogue-grid { grid-template-columns: 1fr; }
+  .catalogue-bound { width: min(calc(100% - 2.5rem), 34rem); }
+  .catalogue-card { min-height: auto; padding: 1.6rem 1.25rem 1.25rem; }
+  .service-ribbon { right: 1rem; }
+}
+@keyframes service-arrive {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .service-slot.arriving { animation: service-arrive .3s ease var(--entry-delay, 0ms) both; }
+  .service-slot.arriving:focus-within { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalogue-card, .service-chips a, .service-number, .service-symbol, .service-ribbon { transition: none; }
+  .catalogue-card { transform: none; }
+  .service-ribbon { transform: rotate(var(--ribbon-turn)); }
+}

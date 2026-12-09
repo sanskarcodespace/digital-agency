@@ -65,3 +65,29 @@ if (returnTop) {
   updateReturnTop();
   window.addEventListener('scroll', updateReturnTop, { passive: true });
 }
+
+const catalogue = document.querySelector('.service-catalogue');
+if (catalogue && 'IntersectionObserver' in window) {
+  const contactVisibility = new IntersectionObserver(([entry]) => {
+    catalogue.classList.toggle('in-view', entry.isIntersecting);
+  });
+  contactVisibility.observe(catalogue);
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const grid = catalogue.querySelector('.catalogue-grid');
+    const slots = Array.from(grid.children);
+    const reveal = new IntersectionObserver(entries => {
+      const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const slot = entry.target;
+        const column = slots.indexOf(slot) % columns;
+        slot.style.setProperty('--entry-delay', column * 90 + 'ms');
+        slot.classList.add('arriving');
+        slot.addEventListener('animationend', () => slot.classList.remove('arriving'), { once: true });
+        reveal.unobserve(slot);
+      }
+    }, { threshold: 0.15 });
+    slots.forEach(slot => reveal.observe(slot));
+  }
+}

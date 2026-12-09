@@ -29,6 +29,13 @@ glyphs = {
     'hospitals': '<path d="M5 21V5h14v16M2 21h20m-12 0v-4h4v4m-5-11h6m-3-3v6"/>',
     'restaurants': '<path d="M4 3v5c0 4 6 4 6 0V3M7 3v18m11 0V3c-4 2-5 8 0 9"/>',
     'schools': '<path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3 4 9 4 12 0v-5m4-2v7"/>',
+    'search': '<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6m-3-19 .9 2.3L21 5l-2.1.8L18 8l-.8-2.2L15 5l2.2-.7z"/>',
+    'content': '<rect x="2.5" y="4" width="16" height="12" rx="2"/><path d="m8 8 4 2-4 2zM6 16v4l5-4m8-3h2v7l-3-2h-3"/>',
+    'landing': '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 8h18m-14 4h5m-5 4h3m4-3 4 2-2 1-1 2z"/>',
+    'star': '<path fill="currentColor" stroke="none" d="m12 2 2.9 6.2 6.8.9-5 4.8 1.3 6.8-6-3.3-6 3.3 1.3-6.8-5-4.8 6.8-.9z"/>',
+    'bolt': '<path fill="currentColor" stroke="none" d="M13 1 4 14h6l-1 9 11-15h-7l2-7z"/>',
+    'report': '<path d="M4 3v17h17m-13-4v-3m5 3V9m5 7V6"/>',
+    'mail': '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>',
     'up': '<path d="m6 14 6-6 6 6"/>',
 }
 def glyph(name):
@@ -45,7 +52,7 @@ def menu(name,groups):return f'<details class="navgroup"><summary>{name}</summar
 def sublinks(s):return [link(pageurl(s[0])+'#'+key(t),t) for t,_ in s[5]]
 def svlink(s):return link(pageurl(s[0]),s[1])
 nav = ''.join([
-    menu('Digital Marketing', ''.join(group(svlink(s), sublinks(s)) for s in services[1:])),
+    menu('Digital Marketing', group(link('/#services','All services'), []) + ''.join(group(svlink(s), sublinks(s)) for s in services[1:])),
     menu('Web Design', group(svlink(services[0]), sublinks(services[0]))),
     menu('Google Ads', group(svlink(services[2]), sublinks(services[2]))),
     menu('Social Media', group(svlink(services[3]), sublinks(services[3]))),
@@ -106,7 +113,54 @@ def service_strip():
     for slug, icon, label_text, name, detail in offers:
         content = f'<span class="tile-icon">{glyph(icon)}</span><small>{label_text}</small><strong>{name}</strong><span class="tile-detail">{detail}</span>'
         cards.append(link(pageurl(slug), content, 'outcome-card'))
-    return '<section class="outcome-grid" id="services" aria-label="Our services">' + ''.join(cards) + '</section>'
+    return '<section class="outcome-grid" aria-label="Our services">' + ''.join(cards) + '</section>'
+
+def service_catalogue():
+    # Each chip leads to the relevant subsection of an existing service or industry page.
+    listings = [
+        ('SEO & Search Visibility', '/seo.html', 'search',
+         'Help nearby customers find the right service in search, from your Google listing to the page that answers their question.',
+         [('Local SEO', 'seo#local-seo'), ('Technical SEO', 'seo#technical-seo'), ('On-page SEO', 'seo#on-page-seo'), ('Location pages', 'seo#local-seo')]),
+        ('Performance & Paid Search', '/google-ads.html', 'target',
+         'Reach people looking for your services. Connect each ad to a relevant offer and track the enquiries it brings.',
+         [('Search campaigns', 'google-ads#search-campaigns'), ('Keyword targeting', 'google-ads#keyword-targeting'), ('Landing pages', 'websites#landing-pages'), ('Ad reporting', 'google-ads#campaign-reporting')]),
+        ('Web Design & Development', '/websites.html', 'web',
+         'Give visitors a fast, mobile-friendly place to explore your services, book a visit or get in touch.',
+         [('Business websites', 'websites#business-websites'), ('Website redesign', 'websites#website-redesign'), ('Landing pages', 'websites#landing-pages')]),
+        ('Social Media & Content', '/social-media.html', 'content',
+         'Turn customer questions and upcoming offers into posts, short videos and a publishing schedule your team can follow.',
+         [('Content planning', 'social-media#content-planning'), ('Creative production', 'social-media#creative-production'), ('Channel management', 'social-media#channel-management')]),
+        ('Campaign Landing Pages', '/websites.html#landing-pages', 'landing',
+         'Give each campaign one clear next step, whether a visitor wants a property walkthrough, a table or a school tour.',
+         [('Project enquiries', 'real-estate#customer-journey'), ('Reservations', 'restaurants#customer-journey'), ('School tours', 'schools#customer-journey')]),
+        ('Campaign Measurement', '/google-ads.html#campaign-reporting', 'report',
+         'See what happens after a click. Review spend and contact attempts alongside the bookings and enquiries your team confirms.',
+         [('Ad reporting', 'google-ads#campaign-reporting'), ('Site visits', 'real-estate#what-to-measure'), ('Appointments', 'hospitals#what-to-measure')]),
+    ]
+    badges = [('star', 'Organic reach'), ('growth', 'Paid media'), ('bolt', 'Web design')]
+    cards = []
+    for i, (heading, url, icon, description, topics) in enumerate(listings):
+        badge = ''
+        if i < len(badges):
+            symbol, caption = badges[i]
+            badge = f'<span class="service-ribbon">{glyph(symbol)}{caption}</span>'
+        chips = []
+        for name, destination in topics:
+            slug, anchor = destination.split('#')
+            chips.append(link(pageurl(slug) + '#' + anchor, name))
+        cards.append(
+            '<div class="service-slot"><article class="catalogue-card">' + badge
+            + f'<div class="service-tools"><span class="service-number" aria-hidden="true">{i+1:02}</span>'
+            + f'<span class="service-symbol">{glyph(icon)}</span></div>'
+            + f'<h3>{link(url, heading)}</h3><p>{description}</p>'
+            + '<div class="service-chips">' + ''.join(chips) + '</div></article></div>'
+        )
+    return (
+        '<section class="service-catalogue" id="services" aria-labelledby="services-heading">'
+        '<div class="catalogue-bound"><h2 id="services-heading">Digital marketing services</h2>'
+        '<div class="catalogue-grid">' + ''.join(cards) + '</div></div>'
+        '<a class="catalogue-contact" href="/contact.html">' + glyph('mail') + 'Contact studio</a></section>'
+    )
 
 def home_hero():
     industry_icons = ''.join(
@@ -130,7 +184,7 @@ def home_hero():
 
 intro=wrap('<div class="aboutgrid"><div>'+label('About Sanskar Studio')+'<h2>From a local search to a real enquiry.</h2><p>We design websites and run campaigns for the moments people choose where to visit, book or buy.</p>'+btn('about','Meet the studio')+'</div><img class="industryimg" src="/websites.webp" loading="lazy" alt="Website planning materials"></div>','studio-intro')
 home_tools = '<div class="home-tools"><a href="#main" class="return-top" aria-label="Back to top" hidden>'+glyph('up')+'</a><a href="tel:7250307422" class="quick-phone" aria-label="Call Sanskar Studio">'+glyph('phone')+'</a></div>'
-page('index','Digital marketing for local businesses','Websites, SEO, Google Ads and social media for local businesses.',home_hero()+service_strip()+sector_feature()+intro+wrap(title('Common questions')+faq(faqs[:3]),'pale')+enquiry()+home_tools)
+page('index','Digital marketing for local businesses','Websites, SEO, Google Ads and social media for local businesses.',home_hero()+service_strip()+intro+service_catalogue()+sector_feature()+wrap(title('Common questions')+faq(faqs[:3]),'pale')+enquiry()+home_tools)
 
 def inner(heading,desc):
     return wrap(f'<h1>{heading}</h1><p class="lead">{desc}</p>'+proposal+call,'subhero')
