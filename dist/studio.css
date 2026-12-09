@@ -36,9 +36,9 @@
   display: flex;
   align-items: center;
   gap: .38em;
-  font-size: clamp(.89rem, 1.16vw, 1.4rem);
-  font-weight: 600;
-  letter-spacing: -.025em;
+  font-size: 1.03125rem;
+  font-weight: 700;
+  letter-spacing: .01em;
   line-height: 1.45;
   white-space: nowrap;
   padding-block: .7rem;
@@ -71,13 +71,13 @@
   gap: .5em;
   padding: .65em 1.35em;
   min-height: clamp(2.8rem, 3.15vw, 4rem);
-  font-size: clamp(.81rem, .98vw, 1.15rem);
+  font-size: .8125rem;
 }
 .top-action:hover, .strategy-link:hover { text-decoration: none; }
 .top-action .glyph { width: 1em; height: 1em; }
-.call-action { color: #ffda43; background: #101010; border: 1px solid var(--sun); }
+.call-action { font-size: .875rem; color: #ffda43; background: #101010; border: 1px solid var(--sun); }
 .call-action:hover { background: #302a16; }
-.quote-action { background: var(--sun); box-shadow: 0 3px 14px #eebc0028; }
+.quote-action { font-weight: 800; background: var(--sun); box-shadow: 0 3px 14px #eebc0028; }
 .quote-action:hover { background: var(--sun-light); }
 .header-row .menubtn { display: none; }
 
@@ -100,35 +100,39 @@
   border-radius: 3rem;
   background: linear-gradient(95deg, #f4c400 12%, #ffdb49);
   color: #111;
-  font-size: clamp(.82rem, .98vw, 1.18rem);
+  font-size: .85rem;
   font-weight: 500;
   line-height: 1.3;
   text-transform: uppercase;
   letter-spacing: .025em;
 }
 .masthead h1 {
-  font-size: clamp(2.8rem, 4.15vw, 5.6rem);
+  font-size: 3.75rem;
   font-weight: 700;
   line-height: 1.12;
-  letter-spacing: -.034em;
+  letter-spacing: -.5px;
   margin: clamp(1.05rem, 1.32vw, 1.8rem) auto 0;
 }
 .masthead h1 > span { display: block; }
 .masthead h1 .gradient-title {
   display: table;
   margin: 0 auto .07em;
-  font-size: 1.055em;
+  font-size: clamp(3rem, 7vw, 4rem);
+  letter-spacing: -3px;
+  line-height: 1.1;
+  font-weight: 800;
   background: linear-gradient(112deg, #dbb210 4%, #aa9d39 40%, #226196);
   background-clip: text;
   color: transparent;
 }
 .mast-subtitle {
-  font-size: clamp(1.15rem, 1.72vw, 2.2rem);
+  font-size: clamp(1.5rem, 3vw, 1.6rem);
   line-height: 1.25;
   color: #2d2d2d;
   font-weight: 700;
   letter-spacing: -.045em;
   margin: .25em 0 0;
+  text-wrap: balance;
 }
 .strategy-link {
   position: relative;
@@ -137,7 +141,7 @@
   border: 1.5px solid #151515;
   background: #fff;
   padding: .55em 1.25em .55em .63em;
-  font-size: clamp(1rem, 1.13vw, 1.45rem);
+  font-size: 1rem;
   letter-spacing: -.025em;
 }
 .strategy-link > span {
@@ -157,7 +161,7 @@
   align-items: center;
   gap: .8em;
   margin-top: clamp(1rem, 1.55vw, 2rem);
-  font-size: clamp(.93rem, 1.12vw, 1.35rem);
+  font-size: 1rem;
   font-weight: 500;
   color: #555;
   letter-spacing: -.02em;
@@ -200,7 +204,7 @@
   align-items: center;
   gap: .65em;
   padding: .8em 1.05em;
-  font-size: clamp(.98rem, 1.25vw, 1.55rem);
+  font-size: 1.125rem;
   font-weight: 500;
   letter-spacing: -.025em;
   color: #131313;
@@ -283,7 +287,7 @@
 }
 .outcome-card:nth-child(2) { --tile-accent: #155c98; }
 .outcome-card small {
-  font-size: clamp(.77rem, .9vw, 1.08rem);
+  font-size: .8125rem;
   font-weight: 500;
   letter-spacing: .02em;
   text-transform: uppercase;
@@ -291,7 +295,7 @@
   margin-top: clamp(.9rem, 1.3vw, 1.65rem);
 }
 .outcome-card strong {
-  font-size: clamp(1.08rem, 1.38vw, 1.8rem);
+  font-size: 1.3125rem;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -.04em;
@@ -300,7 +304,7 @@
 }
 .tile-detail {
   color: #62696e;
-  font-size: clamp(.86rem, .98vw, 1.18rem);
+  font-size: .85rem;
   margin-top: .72em;
 }
 .page-index .gallery { border-block: 1px solid #efefe9; background: #fafafa; }
@@ -330,7 +334,13 @@
 .home-tools .return-top { width: 2.4rem; height: 2.4rem; background: #121212; }
 .home-tools [hidden] { display: none; }
 
-@media (max-width: 1170px) {
+@media (min-width: 1261px) and (max-width: 1399px) {
+  .header-row { width: calc(100% - 2rem); gap: .4rem; }
+  .header-row .brand { font-size: 1.15rem; }
+  .header-row nav { margin-inline: .25rem; gap: .5rem; }
+  .header-row .top-action { padding-inline: .9em; }
+}
+@media (max-width: 1260px) {
   .header-row { min-height: 4.25rem; }
   .header-row .menubtn {
     display: inline-flex;
@@ -358,13 +368,13 @@
     box-shadow: 0 12px 22px #19212914;
   }
   .header-row nav.open { display: block; }
-  .header-row summary { font-size: 1rem; justify-content: space-between; }
+  .header-row summary { font-size: .875rem; justify-content: space-between; }
   .header-row .drop { position: static; display: flex; flex-wrap: wrap; padding: .8rem; box-shadow: none; }
 }
 @media (max-width: 900px) {
   .tag-results { right: 5%; bottom: 11%; }
   .mast-copy { padding-top: 4.6rem; }
-  .hero-tag { font-size: .79rem; }
+  .hero-tag { padding: .55em .8em; }
   .outcome-grid { gap: .7rem; }
   .outcome-card { padding: 1rem; }
 }
@@ -378,7 +388,7 @@
   .header-row .brand { font-size: clamp(.94rem, 3.7vw, 1.15rem); }
   .header-row .brand b { font-size: inherit; }
   .header-row .call-action { display: none; }
-  .header-row .quote-action { font-size: .75rem; padding-inline: .8rem; min-height: 42px; }
+  .header-row .quote-action { font-size: .8125rem; padding-inline: .8rem; min-height: 42px; }
   .header-row .quote-prefix { display: none; }
   .header-row .menubtn {
     position: relative;
@@ -402,29 +412,167 @@
   }
   .header-row .menubtn[aria-expanded="true"] { background: #fff5cd; }
   .mast-copy { width: 100%; padding: 4.6rem 1rem 2.1rem; }
-  .mast-kicker { font-size: .7rem; padding: .42em 1.2em; }
-  .masthead h1 { max-width: 18ch; font-size: clamp(2.35rem, 7.9vw, 3.6rem); line-height: 1.06; margin-top: 1.1rem; }
+  .mast-kicker { padding: .42em 1.2em; }
+  .masthead h1 { max-width: 18ch; line-height: 1.06; margin-top: 1.1rem; }
   .masthead h1 .gradient-title { margin-bottom: .15em; }
-  .mast-subtitle { font-size: clamp(1.03rem, 3.2vw, 1.28rem); margin: .7rem auto 0; max-width: 29ch; }
+  .mast-subtitle { margin: .7rem auto 0; max-width: 29ch; }
   .strategy-desktop { display: none; }
   .strategy-mobile { display: inline-flex; margin-top: 1.45rem; }
-  .industry-line { margin-top: .95rem; gap: .45em; font-size: .83rem; }
+  .industry-line { margin-top: .95rem; gap: .45em; flex-wrap: wrap; }
   .industry-line a { min-width: 1.85rem; min-height: 2rem; }
   .reach-human { width: 23%; left: -3%; top: 1.8rem; transform: rotate(-10deg); }
   .reach-robot { width: 23%; right: -2%; top: 2.35rem; }
   .hero-tag, .masthead::before, .masthead::after { display: none; }
   .outcome-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .outcome-card { min-height: 10rem; }
-  .outcome-card small { font-size: .72rem; }
   .tile-detail { line-height: 1.4; }
   .quick-phone { display: none !important; }
 }
 @media (max-width: 370px) {
   .header-row { width: calc(100% - 1.1rem); }
+  .header-row { gap: .15rem; }
+  .header-row .studio-mark { width: 1.15em; }
+  .header-row .quote-action { padding-inline: .55rem; }
   .header-row .quote-action .glyph { display: none; }
-  .masthead h1 { font-size: 2.14rem; }
   .outcome-card { padding: .85rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .outcome-card { transition: none; }
+}
+
+/* Typography shared by the service, industry, about and contact templates.
+   Roles are scoped to a page so the paid-media and SEO scales can vary independently. */
+:root {
+  --banner-size: 3.125rem;
+  --section-size: 2.5rem;
+  --item-size: 1.5625rem;
+  --copy-size: 1.125rem;
+  --lead-size: .9375rem;
+  --button-size: 1.3125rem;
+  --crumb-size: .875rem;
+  --label-size: .8125rem;
+  --question-size: 1.25rem;
+  --invite-size: 2.625rem;
+}
+.page-websites {
+  --section-size: var(--banner-size);
+  --item-size: 1.3125rem;
+  --copy-size: var(--lead-size);
+}
+.page-hospitals { --section-size: 1.5625rem; --lead-size: 1.125rem; }
+.page-seo {
+  --banner-size: clamp(2rem, 4.4vw, 3.2rem);
+  --section-size: clamp(1.55rem, 3.2vw, 2.35rem);
+  --item-size: 1.08rem;
+  --copy-size: 1rem;
+  --lead-size: 1rem;
+  --button-size: .92rem;
+  --label-size: .78rem;
+  --question-size: .92rem;
+}
+.page-google-ads {
+  --banner-size: clamp(2.75rem, 6.5vw, 3.125rem);
+  --section-size: clamp(2.25rem, 4.5vw, 2.5rem);
+  --item-size: 1.5rem;
+  --lead-size: 1.125rem;
+  --copy-size: 1.0625rem;
+  --button-size: .9375rem;
+  --question-size: 1.375rem;
+}
+.page-social-media {
+  --banner-size: 3rem;
+  --section-size: 2.6rem;
+  --item-size: 1.5rem;
+  --lead-size: 1.125rem;
+  --crumb-size: .9375rem;
+  --label-size: .875rem;
+  --button-size: 1rem;
+  --question-size: 1rem;
+}
+.page-about {
+  --banner-size: clamp(2.8rem, 5vw, 5rem);
+  --section-size: clamp(1.875rem, 3.5vw, 3.2rem);
+  --item-size: 1.5rem;
+  --lead-size: 1rem;
+  --copy-size: 1rem;
+  --button-size: .85rem;
+}
+.page-contact {
+  --banner-size: clamp(1.4375rem, 4vw, 2.5rem);
+  --section-size: 2rem;
+  --lead-size: .9375rem;
+  --copy-size: .875rem;
+  --crumb-size: .75rem;
+  --button-size: 1rem;
+}
+.page-index {
+  --section-size: 3rem;
+  --lead-size: 1.125rem;
+  --button-size: 1rem;
+}
+body[class] .industryhero h1, .about-banner h1, .contact-banner h1 {
+  font-size: var(--banner-size);
+}
+.section h2 { font-size: var(--section-size); }
+body[class] .section .invite h2 { font-size: var(--invite-size); }
+.editorialrows h3 { font-size: var(--item-size); }
+.editorialrows p, .editorialrows .related a, .contactpage p { font-size: var(--copy-size); }
+body[class] .industryhero .lead, .about-banner p, .contact-banner p, .studio-intro p {
+  font-size: var(--lead-size);
+}
+body[class] .industryhero .eyebrow, .about-banner .eyebrow { font-size: var(--label-size); }
+.crumb { font-size: var(--crumb-size); }
+.section .btn { font-size: var(--button-size); }
+.accordion summary { font-size: var(--question-size); }
+.accordion p { font-size: var(--copy-size); }
+.page-index .accordion p { font-size: 1.1rem; }
+.page-index .studio-intro h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.page-index .feature h3 { font-size: 1.5625rem; }
+.switch button { font-size: .9375rem; }
+.brief label, .brief input, .brief select, .brief textarea, .contact-band { font-size: .875rem; }
+.brief small { font-size: .8125rem; }
+.header-row .drop strong, .header-row .drop strong a { font-size: .9375rem; }
+.header-row .drop a { font-size: .8125rem; line-height: 1.45; }
+.foot .linkgroup > strong { font-size: 1rem; }
+.foot .linkgroup > a { font-size: .875rem; }
+.foot .brand { font-size: 1.4rem; }
+.page-index .masthead h1 { line-height: 1.2; }
+.mast-kicker { font-weight: 600; }
+.strategy-link { font-weight: 500; }
+.outcome-card strong { letter-spacing: -.04em; }
+@media (max-width: 1200px) and (min-width: 993px) {
+  .page-websites { --item-size: 1.125rem; }
+}
+@media (max-width: 1024px) {
+  :root { --invite-size: 2rem; }
+}
+@media (max-width: 992px) {
+  :root { --banner-size: 2.5rem; }
+  .masthead h1 { font-size: 2.0625rem; }
+  .page-index .pale h2 { font-size: 2.8rem; }
+  .page-index { --question-size: 1.35rem; }
+  .page-websites { --item-size: .8125rem; }
+}
+@media (max-width: 991px) {
+  .page-social-media { --section-size: 2rem; }
+}
+@media (max-width: 768px) {
+  .page-index .feature h3 { font-size: 1.75rem; }
+  .outcome-card strong { font-size: 2.4rem; }
+  .outcome-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  :root { --banner-size: 1.875rem; --section-size: 1.875rem; --lead-size: .875rem; }
+  .page-websites { --item-size: 1.3125rem; }
+  .page-social-media { --banner-size: 2.25rem; --section-size: 1.75rem; --item-size: 1.25rem; }
+  .page-index .gallery h2 { font-size: 1.8125rem; }
+  .page-index .pale h2 { font-size: 2.1875rem; }
+  .outcome-card strong { font-size: 1.25rem; }
+}
+@media (max-width: 640px) {
+  :root { --invite-size: 1.625rem; }
+}
+@media (max-width: 575px) {
+  .page-about { --banner-size: 2.2rem; }
+  .page-social-media { --banner-size: 2rem; }
 }
