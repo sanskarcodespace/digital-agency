@@ -56,3 +56,12 @@ document.querySelectorAll('.brief').forEach(form => {
     location.href = 'mailto:sanskarsharma0310@gmail.com?subject=Project%20enquiry&body=' + encodeURIComponent(body);
   });
 });
+
+const returnTop = document.querySelector('.return-top');
+if (returnTop) {
+  const updateReturnTop = () => {
+    returnTop.hidden = window.scrollY < 240;
+  };
+  updateReturnTop();
+  window.addEventListener('scroll', updateReturnTop, { passive: true });
+}
